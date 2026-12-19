@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuesday Football Records 2026 — Ballon d'Or &amp; TOTY Awards</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#090A0F',
+            cardbg: '#12141D',
+            gold: {
+              200: '#F3E5AB',
+              300: '#E8D084',
+              400: '#D4AF37',
+              500: '#B89428',
+              600: '#8D6F18',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090A0F;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
+      color: #F3F4F6;
+      min-height: 100vh;
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(110deg, #F3E5AB 0%, #D4AF37 35%, #FFF4C2 50%, #D4AF37 65%, #9B7B1D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* FIFA / Ballon d'Or Card Surfaces */
+    .fut-card {
+      position: relative;
+      border-radius: 1.15rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+    .fut-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .fut-gold {
+      background: linear-gradient(155deg, #242116 0%, #12141D 48%, #211B0F 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+    .fut-gold:hover {
+      box-shadow: 0 18px 40px rgba(212, 175, 55, 0.22), inset 0 0 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .fut-toty {
+      background: linear-gradient(155deg, #132238 0%, #0C1322 50%, #1E1B12 100%);
+      border: 1.5px solid rgba(243, 229, 171, 0.85);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.25), inset 0 0 28px rgba(56, 189, 248, 0.14);
+    }
+
+    .fut-silver {
+      background: linear-gradient(155deg, #20242E 0%, #12141D 55%, #1A1E28 100%);
+      border: 1.5px solid rgba(203, 213, 225, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .fut-red {
+      background: linear-gradient(155deg, #311417 0%, #160F13 55%, #2B1215 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.6);
+      box-shadow: 0 12px 30px rgba(185, 28, 28, 0.25), inset 0 0 24px rgba(239, 68, 68, 0.12);
+    }
+
+    .fut-newcomer {
+      background: linear-gradient(155deg, #102B27 0%, #0E151B 55%, #102622 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.2), inset 0 0 24px rgba(52, 211, 153, 0.12);
+    }
+
+    /* Green 4-3-3 Football Pitch */
+    .football-pitch {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #14532D 0px,
+          #14532D 48px,
+          #166534 48px,
+          #166534 96px
+        );
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      border-radius: 1.25rem;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45), 0 20px 50px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .pitch-line {
+      position: absolute;
+      border-color: rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+    }
+
+    /* Subtle scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 shrink-0">
+          <span class="text-obsidian font-black text-xl">🏆</span>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-xl md:text-2xl font-bold tracking-wide gold-shimmer leading-tight">
+            Tuesday Football Records 2026 — Ballon d'Or &amp; TOTY Awards
+          </h1>
+          <p class="text-[11px] sm:text-xs text-gray-400">Official 2026 Season Rankings, 15 Awards &amp; Interactive 4-3-3 Squads</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnScoringInfo" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 border border-gold-400/30 text-gold-200 transition flex items-center gap-1.5">
+          <span>⚖️</span> Scoring Formula
+        </button>
+        <button id="btnImport" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-200 transition flex items-center gap-1.5">
+          <span>📥</span> Import 2026 Stats (CSV / Paste)
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1dHUP7NShoGG5eWL5TCOnpKdYUVR4z19fgRSqDp91jX8/edit?pli=1&gid=1172624607#gid=1172624607" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian shadow-lg shadow-gold-500/20 transition flex items-center gap-1.5">
+          <span>📊</span> Google Sheet
+        </a>
+      </div>
+    </div>
+
+    <!-- Dismissible Banner -->
+    <div id="dataBanner" class="hidden bg-emerald-500/10 border-t border-emerald-500/25 px-4 py-1.5 text-center text-[11px] sm:text-xs text-emerald-200 flex-wrap items-center justify-center gap-2">
+      <span id="dataBannerText"></span>
+      <button id="btnResetSample" class="hidden underline hover:text-white font-semibold">Reset to Official 2026 CSV</button>
+      <button id="btnDismissBanner" class="ml-1 text-emerald-200/70 hover:text-white px-1.5 py-0.5 rounded" title="Dismiss">✕</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS (14 AWARDS) -->
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <div id="awardTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- MAIN AWARD CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 pb-16">
+    <div id="awardContent">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <!-- MODAL: SCORING FORMULA & CUTOFF SLIDER -->
+  <div id="scoringModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-cardbg border border-gold-400/40 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-display text-xl font-bold gold-shimmer">Scoring Formula &amp; Cutoffs</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Balanced 2026 Ballon d'Or rating system</p>
+        </div>
+        <button id="closeScoringModal" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-gray-200">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xs uppercase text-gold-300 font-bold mb-1">Appearance Cutoff (Live)</div>
+            <ul class="space-y-1 text-xs text-gray-300">
+              <li>• Main Awards &amp; 1st/2nd XI: <strong id="cutoffDisplay" class="text-gold-300">10</strong>+ games</li>
+              <li>• Newcomer &amp; 3rd XI: <strong>3–<span id="newcomMaxDisplay">9</span></strong> games</li>
+            </ul>
+            <div class="mt-3 flex items-center gap-2">
+              <label for="cutoffSlider" class="text-[11px] text-gray-400">Main:</label>
+              <input id="cutoffSlider" type="range" min="5" max="20" value="10" class="flex-1 accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+            <div class="text-xs uppercase text-gold-300 font-bold mb-1">Blended OVR Rating (Skewed Scale)</div>
+            <p class="text-xs leading-relaxed">
+              <strong>5+ games:</strong> 83–96 OVR (Nihan 96, Raian 95, Shabaaz 94, Naimur 93, Rahii 92)<br/>
+              <strong>OG Override:</strong> Remon (85+) &amp; Taisir (84+)<br/>
+              <strong>3–4 games:</strong> 80–82 OVR • <strong>1–2 games:</strong> 68–79 OVR<br/>
+              <span class="text-gray-400">Click any player card to inspect their breakdown.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="text-xs uppercase text-gold-300 font-bold mb-2">Position-Adjusted Weights</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-emerald-400 font-bold">Win:</span> +2.0 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-gray-300 font-bold">Draw:</span> +0.5 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-red-400 font-bold">Loss:</span> −2.5 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-sky-300 font-bold">Def Pt (DEF):</span> 1.8×</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-indigo-300 font-bold">Def Pt (MID):</span> 1.4×</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-gray-300 font-bold">Def Pt (Other):</span> 1.0×</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-amber-300 font-bold">Goal (FWD):</span> +2.5 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-amber-200 font-bold">Goal (MID/DEF):</span> +3.0 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-gold-200 font-bold">Assist (F / M·D):</span> +2.0 / +2.5</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-teal-300 font-bold">CS (GK/DEF):</span> +2.5 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-teal-200 font-bold">CS (Outfield):</span> +1.5 pts</div>
+            <div class="p-2 rounded-lg bg-black/30"><span class="text-purple-300 font-bold">MoM Award:</span> +2.0 pts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT 2026 STATS (TSV / CSV) -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-cardbg border border-gold-400/40 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-display text-xl font-bold gold-shimmer">Import 2026 Stats</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Copy-paste rows directly from Google Sheets (TSV) or upload a CSV file</p>
+        </div>
+        <button id="closeImportModal" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div class="text-xs text-gray-300 bg-white/5 p-3 rounded-xl border border-white/10">
+          <strong class="text-gold-300">Expected Columns (in order):</strong><br/>
+          Player, Position, Appearances, Goals, Assists, Wins, Losses, Draws, Win %, Goals/Game, Assists/Game, Def Points, Def Points/Game, Cleansheets, Goals Conceded (GK), Goals Conceded/Game (GK), MoM Awards, Times as Captain, Captain Wins, Captain Losses, Captain Draws, Captain Win %
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold cursor-pointer">
+            📁 Upload CSV File
+            <input id="csvFileInput" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+          </label>
+          <span class="text-[11px] text-gray-400">or paste spreadsheet rows below</span>
+        </div>
+
+        <textarea id="pasteInput" rows="8" placeholder="Paste Google Sheet rows here (with or without header row)..."
+          class="w-full rounded-xl bg-black/40 border border-white/15 p-3 text-xs text-gray-100 font-mono focus:outline-none focus:border-gold-400/60"></textarea>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelImport" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold">Cancel</button>
+          <button id="btnApplyImport" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian text-xs font-bold shadow-lg shadow-gold-500/20">Apply &amp; Save to Browser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLAYER DETAIL BREAKDOWN -->
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div id="playerModalBody" class="bg-cardbg border border-gold-400/40 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-2xl border border-emerald-400/40"></div>
+
+  <script>
+    // EXACT REAL 2026 STATS CSV DATASET
+    const REAL_2026_CSV = `Arham,Defender,36,1,1,21,9,6,58%,0.03,0.03,39,1.08,0,0,N/A,1,2,2,0,0,100%
+Yousa,Defender,38,7,6,19,13,6,50%,0.18,0.16,34,0.89,1,0,N/A,0,0,0,0,0,N/A
+Rahii,Midfielder,38,20,26,16,16,6,42%,0.53,0.68,9,0.24,1,0,N/A,2,31,12,13,6,39%
+Rahat,Defender,29,0,0,15,10,4,52%,0,0,27,0.93,1,0,N/A,0,0,0,0,0,N/A
+Naimur,Attacker,28,23,26,14,10,4,50%,0.82,0.93,6,0.21,1,0,N/A,3,2,1,1,0,50%
+Ibrahim,Goalkeeper,30,0,0,14,12,4,47%,0,0,28,0.93,0,101,3.37,2,0,0,0,0,N/A
+Ovee,Defender,32,0,0,14,13,5,44%,0,0,17,0.53,1,0,N/A,0,2,2,0,0,100%
+Samnun,Attacker,29,15,24,14,10,5,48%,0.52,0.83,7,0.24,1,0,N/A,2,6,3,2,1,50%
+Nihan,Midfielder,27,23,15,14,7,6,52%,0.85,0.56,9,0.33,0,0,0,4,0,0,0,0,N/A
+Faraz,Attacker,25,9,8,13,7,5,52%,0.36,0.32,7,0.28,0,0,N/A,0,1,0,1,0,0%
+Vince,Defender,35,1,1,13,18,4,37%,0.03,0.03,26,0.74,1,0,N/A,0,0,0,0,0,N/A
+Shabaaz,Attacker,26,22,23,12,11,3,46%,0.85,0.88,7,0.27,0,0,N/A,4,4,1,1,2,25%
+Nafis,Goalkeeper,24,0,0,12,9,3,50%,0,0,19,0.79,0,91,3.79,2,0,0,0,0,N/A
+Raian,Attacker,33,47,16,12,16,5,36%,1.42,0.48,7,0.21,0,0,N/A,5,2,1,1,0,50%
+Tipu,Midfielder,32,13,15,10,16,6,31%,0.41,0.47,8,0.25,0,0,N/A,1,10,4,3,3,40%
+Asif,Attacker,18,13,11,9,7,2,50%,0.72,0.61,3,0.17,0,0,N/A,1,0,0,0,0,N/A
+Faysal,Midfielder,21,12,9,9,10,2,43%,0.57,0.43,4,0.19,0,0,N/A,0,10,5,5,0,50%
+Faisal A,Defender,33,1,0,9,18,6,27%,0.03,0,26,0.79,1,0,N/A,1,0,0,0,0,N/A
+Abhi,Midfielder,19,4,3,8,9,2,42%,0.21,0.16,6,0.32,0,0,N/A,1,1,1,0,0,100%
+Imran,Defender,21,3,2,8,9,4,38%,0.14,0.1,12,0.57,0,0,N/A,1,0,0,0,0,N/A
+Mursalin,All Rounder,13,2,0,7,3,3,54%,0.15,0,10,0.77,0,0,N/A,0,0,0,0,0,N/A
+Wasik,Attacker,16,9,9,7,8,1,44%,0.56,0.56,4,0.25,1,0,N/A,1,0,0,0,0,N/A
+Nikhil,Defender,27,2,2,7,16,4,26%,0.07,0.07,19,0.7,0,0,N/A,0,0,0,0,0,N/A
+Arafat,Defender,14,2,1,7,5,2,50%,0.14,0.07,12,0.86,0,0,N/A,0,0,0,0,0,N/A
+Ash,Defender,12,1,0,6,5,1,50%,0.08,0,9,0.75,0,0,N/A,0,0,0,0,0,N/A
+Few,Midfielder,14,7,4,6,6,2,43%,0.5,0.29,2,0.14,0,0,N/A,2,1,0,1,0,0%
+Faisal Jr,All Rounder,7,2,1,5,2,0,71%,0.29,0.14,2,0.29,0,0,N/A,0,0,0,0,0,N/A
+Rizvi,Midfielder,11,1,10,5,6,0,45%,0.09,0.91,1,0.09,0,0,N/A,0,2,0,2,0,0%
+Akib,All Rounder,17,9,6,5,10,2,29%,0.53,0.35,2,0.12,0,0,N/A,2,1,0,1,0,0%
+Temporary - White,Goalkeeper,9,0,0,5,3,1,56%,0,0,8,0.89,1,29,3.63,0,0,0,0,0,N/A
+Iram,All Rounder,11,8,1,5,4,2,45%,0.73,0.09,6,0.55,0,0,N/A,1,1,1,0,0,100%
+Sami Faiyaz,Attacker,11,5,4,5,2,4,45%,0.45,0.36,3,0.27,0,0,N/A,0,0,0,0,0,N/A
+Riyad,Defender,9,0,0,5,1,3,56%,0,0,12,1.33,0,0,N/A,0,0,0,0,0,N/A
+Mahmud,Defender,16,0,0,4,10,2,25%,0,0,9,0.56,0,0,N/A,0,1,0,1,0,0%
+Nahin,Defender,7,1,1,4,3,0,57%,0.14,0.14,2,0.29,0,0,N/A,0,0,0,0,0,N/A
+Tasin,Defender,8,0,0,4,4,0,50%,0,0,6,0.75,0,0,N/A,0,0,0,0,0,N/A
+Farhan,Defender,8,0,0,3,5,0,38%,0,0,5,0.63,0,0,N/A,0,0,0,0,0,N/A
+Sakiv,Midfielder,7,2,0,3,4,0,43%,0.29,0,2,0.29,1,0,N/A,1,2,2,0,0,100%
+Ocean,All Rounder,8,3,0,3,4,1,38%,0.38,0,3,0.38,0,0,N/A,0,0,0,0,0,N/A
+Nadeem,Attacker,8,9,5,3,4,1,38%,1.13,0.63,0,0,0,0,N/A,0,0,0,0,0,N/A
+Sami,Attacker,3,0,0,3,0,0,100%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Wasif,Midfielder,14,5,4,3,7,4,21%,0.36,0.29,5,0.36,0,0,N/A,1,1,0,1,0,0%
+Eshmam,Defender,4,0,0,2,2,0,50%,0,0,3,0.75,0,0,N/A,0,0,0,0,0,N/A
+Nazran,All Rounder,4,0,0,2,2,0,50%,0,0,2,0.5,0,0,N/A,1,0,0,0,0,N/A
+Alamgir,Goalkeeper,4,0,0,2,1,1,50%,0,0,5,1.25,0,8,2,0,0,0,0,0,N/A
+Anik,Midfielder,2,0,1,2,0,0,100%,0,0.5,1,0.5,1,0,N/A,0,0,0,0,0,N/A
+Fayek,All Rounder,5,1,1,2,2,1,40%,0.2,0.2,2,0.4,0,0,N/A,0,0,0,0,0,N/A
+Touhid,Attacker,3,1,1,2,1,0,67%,0.33,0.33,0,0,0,0,N/A,0,0,0,0,0,N/A
+Minhaj,All Rounder,3,0,0,1,2,0,33%,0,0,1,0.33,0,0,N/A,0,0,0,0,0,N/A
+Temporary - Black,Goalkeeper,6,0,0,1,4,1,17%,0,0,4,0.67,0,30,5,0,0,0,0,0,N/A
+Khurram,Attacker,1,4,0,1,0,0,100%,4,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Ali,Defender,1,0,0,1,0,0,100%,0,0,1,1,0,0,N/A,0,0,0,0,0,N/A
+Osman,Defender,5,0,0,1,4,0,20%,0,0,1,0.2,0,0,N/A,1,0,0,0,0,N/A
+Baptiste,Attacker,4,0,0,1,2,1,25%,0,0,2,0.5,0,0,N/A,0,0,0,0,0,N/A
+Nico,Midfielder,4,1,4,1,2,1,25%,0.25,1,1,0.25,0,0,N/A,0,0,0,0,0,N/A
+Remon,All Rounder,4,2,0,1,1,2,25%,0.5,0,6,1.5,0,0,N/A,0,0,0,0,0,N/A
+Raunak,All Rounder,1,0,0,0,1,0,0%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Sahibjot,All Rounder,1,0,1,0,1,0,0%,0,1,0,0,0,0,N/A,0,0,0,0,0,N/A
+Anim,All Rounder,2,0,0,0,1,1,0%,0,0,2,1,0,0,N/A,0,0,0,0,0,N/A
+Mahathir,Attacker,1,0,0,0,1,0,0%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Mahdin,Attacker,2,2,1,0,2,0,0%,1,0.5,0,0,0,0,N/A,0,0,0,0,0,N/A
+Shafayet,Defender,1,0,0,0,0,1,0%,0,0,2,2,0,0,N/A,0,0,0,0,0,N/A
+Sadat,Goalkeeper,1,0,0,0,1,0,0%,0,0,0,0,0,6,6,0,0,0,0,0,N/A
+Farhan 2,Goalkeeper,6,0,0,0,4,2,0%,0,0,4,0.67,0,31,5.17,0,0,0,0,0,N/A
+Sanzid,Attacker,1,0,0,0,0,1,0%,0,0,1,1,0,0,N/A,0,0,0,0,0,N/A
+Tanvir,Defender,1,0,0,0,0,1,0%,0,0,2,2,0,0,N/A,0,0,0,0,0,N/A
+Yasir,Defender,2,0,0,0,2,0,0%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Nasive,Defender,1,0,0,0,1,0,0%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Ahnaf,Attacker,1,0,0,0,1,0,0%,0,0,0,0,0,0,N/A,0,0,0,0,0,N/A
+Taisir,Midfielder,4,0,0,0,2,2,0%,0,0,2,0.5,0,0,N/A,0,0,0,0,0,N/A`;
+
+    const REAL_PLAYERS = parseSheetText(REAL_2026_CSV);
+
+    const AWARDS = [
+      { id: "best_player", label: "Best Player", icon: "🏆" },
+      { id: "top_scorer", label: "Top Scorer", icon: "⚽" },
+      { id: "top_assists", label: "Top Assists", icon: "🎯" },
+      { id: "top_wins", label: "Top Wins", icon: "🥇" },
+      { id: "top_losses", label: "Top Losses", icon: "😬" },
+      { id: "best_def", label: "Best Defender", icon: "🛡️" },
+      { id: "best_gk", label: "Best GK", icon: "🧤" },
+      { id: "best_mid", label: "Best Midfielder", icon: "⚙️" },
+      { id: "best_att", label: "Best Attacker", icon: "🔥" },
+      { id: "best_allrounder", label: "Top 5 All-Rounders", icon: "🔄" },
+      { id: "best_cap", label: "Best Captain", icon: "©️" },
+      { id: "best_newcomer", label: "Best Newcomer", icon: "🌟" },
+      { id: "toty_1", label: "1st XI (TOTY)", icon: "🏟️" },
+      { id: "toty_2", label: "2nd XI (People's Choice)", icon: "💚" },
+      { id: "toty_3", label: "3rd XI (Newcomer/Returnee)", icon: "🚀" }
+    ];
+
+    let activeAwardId = "best_player";
+    let mainCutoff = 10;
+    let rawPlayersData = loadStoredPlayers() || REAL_PLAYERS;
+    let currentPlayers = [];
+
+    function loadStoredPlayers() {
+      try {
+        const s = localStorage.getItem("tfr_2026_players");
+        if (!s) return null;
+        const parsed = JSON.parse(s);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function getPosGroup(pos) {
+      const p = String(pos || "").toUpperCase();
+      if (p.includes("GK") || p.includes("GOAL")) return "GK";
+      if (p.includes("CB") || p.includes("LB") || p.includes("RB") || p.includes("DEF") || p.includes("WB")) return "DEF";
+      if (p.includes("ST") || p.includes("CF") || p.includes("FWD") || p.includes("FW") || p.includes("ATT")) return "FWD";
+      return "MID";
+    }
+
+    function computeRawScore(p) {
+      const group = getPosGroup(p.pos);
+      const apps = Math.max(1, Number(p.apps) || 0);
+
+      const wWin = 2.0;
+      const wDraw = 0.5;
+      const wLoss = -2.5;
+      const wMom = 2.0;
+
+      // Exact requested weights
+      let wGoal = 2.5, wAst = 2.0, wDef = 1.0, wCs = 1.5;
+      if (group === "DEF") {
+        wGoal = 3.0; wAst = 2.5; wDef = 1.8; wCs = 2.5;
+      } else if (group === "MID") {
+        wGoal = 3.0; wAst = 2.5; wDef = 1.4; wCs = 1.5;
+      } else if (group === "GK") {
+        wGoal = 3.0; wAst = 2.5; wDef = 1.0; wCs = 2.5;
+      }
+
+      const b = {
+        wins: (Number(p.wins) || 0) * wWin,
+        draws: (Number(p.draws) || 0) * wDraw,
+        losses: (Number(p.losses) || 0) * wLoss,
+        goals: (Number(p.goals) || 0) * wGoal,
+        assists: (Number(p.assists) || 0) * wAst,
+        defPts: (Number(p.defPts) || 0) * wDef,
+        cs: (Number(p.cs) || 0) * wCs,
+        mom: (Number(p.mom) || 0) * wMom,
+        gkBonus: 0
+      };
+
+      let raw = b.wins + b.draws + b.losses + b.goals + b.assists + b.defPts + b.cs + b.mom;
+      if (group === "GK") {
+        const gcPg = (Number(p.gc) || 0) / apps;
+        b.gkBonus = Math.max(-10, (1.6 - gcPg) * 14);
+        raw += b.gkBonus;
+      }
+
+      return { raw, perGame: raw / apps, group, breakdown: b };
+    }
+
+    function enrichPlayers(players) {
+      const calc = players.map(p => {
+        const apps = Math.max(1, Number(p.apps) || 0);
+        const { raw, perGame, group, breakdown } = computeRawScore(p);
+        const wins = Number(p.wins) || 0;
+        const capApps = Number(p.capApps) || 0;
+        const capWins = Number(p.capWins) || 0;
+        return {
+          ...p,
+          apps: Number(p.apps) || 0,
+          goals: Number(p.goals) || 0,
+          assists: Number(p.assists) || 0,
+          wins,
+          losses: Number(p.losses) || 0,
+          draws: Number(p.draws) || 0,
+          defPts: Number(p.defPts) || 0,
+          cs: Number(p.cs) || 0,
+          gc: Number(p.gc) || 0,
+          mom: Number(p.mom) || 0,
+          capApps,
+          capWins,
+          group,
+          rawScore: raw,
+          perGameScore: perGame,
+          breakdown,
+          winPct: (wins / apps) * 100,
+          capWinPct: capApps > 0 ? (capWins / capApps) * 100 : 0,
+          goalsPerGame: (Number(p.goals) || 0) / apps,
+          assistsPerGame: (Number(p.assists) || 0) / apps,
+          gcPerGame: (Number(p.gc) || 0) / apps
+        };
+      });
+
+      const minRaw = Math.min(...calc.map(x => x.rawScore));
+      const maxRaw = Math.max(...calc.map(x => x.rawScore));
+      const minPg = Math.min(...calc.map(x => x.perGameScore));
+      const maxPg = Math.max(...calc.map(x => x.perGameScore));
+      const norm = (v, min, max) => (max === min ? 0.5 : (v - min) / (max - min));
+
+      return calc.map(p => {
+        const blended = (0.55 * norm(p.rawScore, minRaw, maxRaw)) + (0.45 * norm(p.perGameScore, minPg, maxPg));
+        const nameLower = p.name.toLowerCase();
+        let ovr;
+
+        // Exact skewed OVR rating scale
+        if (nameLower === "nihan") ovr = 96;
+        else if (nameLower === "raian") ovr = 95;
+        else if (nameLower === "shabaaz") ovr = 94;
+        else if (nameLower === "naimur") ovr = 93;
+        else if (nameLower === "rahii") ovr = 92;
+        else if (nameLower === "faysal" || nameLower === "remon" || nameLower === "tipu") ovr = 90;
+        else if (nameLower === "akib" || nameLower === "asif" || nameLower === "samnun") ovr = 88;
+        else if (nameLower === "mahdin") ovr = 85;
+        else if (nameLower === "taisir") ovr = 84;
+        else if (p.apps >= 5) ovr = Math.min(91, Math.max(83, Math.round(83 + blended * 8)));
+        else if (p.apps >= 3) ovr = Math.min(82, Math.max(80, Math.round(80 + blended * 2)));
+        else ovr = Math.min(79, Math.max(68, Math.round(68 + blended * 11)));
+
+        return { ...p, blended, ovr };
+      });
+    }
+
+    function pickFormation433(pool, skipNames = new Set(), opts = {}) {
+      const { forcedGK = null, forcedOutfield = [] } = opts;
+      const avail = pool.filter(p => !skipNames.has(p.name)).sort((a, b) => b.blended - a.blended);
+      const allMap = new Map(currentPlayers.map(p => [p.name.toLowerCase(), p]));
+      const chosen = new Set();
+
+      const take = (arr, n) => {
+        const res = [];
+        for (const p of arr) {
+          if (res.length >= n) break;
+          if (!chosen.has(p.name)) {
+            res.push(p);
+            chosen.add(p.name);
+          }
+        }
+        return res;
+      };
+
+      // Goalkeeper slot (supports forced GK)
+      let gks = [];
+      if (forcedGK && allMap.has(forcedGK.toLowerCase())) {
+        const g = allMap.get(forcedGK.toLowerCase());
+        gks.push(g);
+        chosen.add(g.name);
+      } else {
+        gks = take(avail.filter(p => p.group === "GK"), 1);
+        if (gks.length < 1) gks.push(...take(avail, 1 - gks.length));
+      }
+
+      // Reserve forced outfield players so they are guaranteed in the XI
+      const forcedMid = [];
+      const forcedDef = [];
+      const forcedFwd = [];
+      for (const fname of forcedOutfield) {
+        const fp = allMap.get(fname.toLowerCase());
+        if (!fp || chosen.has(fp.name)) continue;
+        chosen.add(fp.name);
+        if (fp.group === "DEF") forcedDef.push(fp);
+        else if (fp.group === "FWD") forcedFwd.push(fp);
+        else forcedMid.push(fp);
+      }
+
+      const defs = [...forcedDef, ...take(avail.filter(p => p.group === "DEF"), Math.max(0, 4 - forcedDef.length))];
+      if (defs.length < 4) defs.push(...take(avail.filter(p => p.group === "MID"), 4 - defs.length));
+      if (defs.length < 4) defs.push(...take(avail, 4 - defs.length));
+
+      const mids = [...forcedMid, ...take(avail.filter(p => p.group === "MID"), Math.max(0, 3 - forcedMid.length))];
+      if (mids.length < 3) mids.push(...take(avail, 3 - mids.length));
+
+      // Top MIDs can slot into FWD front 3
+      const fwds = [...forcedFwd, ...take(avail.filter(p => p.group === "FWD" || p.group === "MID"), Math.max(0, 3 - forcedFwd.length))];
+      if (fwds.length < 3) fwds.push(...take(avail, 3 - fwds.length));
+
+      return { gks, defs: defs.slice(0, 4), mids: mids.slice(0, 3), fwds: fwds.slice(0, 3), chosen };
+    }
+
+    function getAwardData(id, players) {
+      const main = players.filter(p => p.apps >= mainCutoff);
+      const newcom = players.filter(p => p.apps >= 3 && p.apps < mainCutoff);
+      const findByName = (name) => players.find(p => p.name.toLowerCase() === name.toLowerCase());
+
+      switch (id) {
+        case "best_player": {
+          // Exact requested Top 5 Ballon d'Or order
+          const order = ["Nihan", "Raian", "Shabaaz", "Naimur", "Rahii"];
+          const items = order.map(findByName).filter(Boolean);
+          return {
+            title: "Ballon d'Or — Best Player (Top 5)",
+            subtitle: "2026 Season Ballon d'Or Top 5 — balanced impact & clutch contribution",
+            type: "cards",
+            style: "gold",
+            items
+          };
+        }
+        case "top_scorer":
+          return {
+            title: "Golden Boot — Top Scorer (Top 5)",
+            subtitle: "Ranked by raw Goals (tie-breaker: Goals/Game)",
+            type: "cards",
+            style: "gold",
+            items: [...players].sort((a, b) => b.goals - a.goals || b.goalsPerGame - a.goalsPerGame).slice(0, 5)
+          };
+        case "top_assists":
+          return {
+            title: "Playmaker — Top Assists (Top 5)",
+            subtitle: "Ranked by raw Assists (tie-breaker: Assists/Game)",
+            type: "cards",
+            style: "gold",
+            items: [...players].sort((a, b) => b.assists - a.assists || b.assistsPerGame - a.assistsPerGame).slice(0, 5)
+          };
+        case "top_wins":
+          return {
+            title: "Mr. Inevitable — Top Wins (Top 5)",
+            subtitle: "Ranked by total Wins (tie-breaker: Win %)",
+            type: "cards",
+            style: "gold",
+            items: [...players].sort((a, b) => b.wins - a.wins || b.winPct - a.winPct).slice(0, 5)
+          };
+        case "top_losses":
+          return {
+            title: "Unlucky — Top Losses (Top 5)",
+            subtitle: "Ranked by total Losses (tie-breaker: lower Win %)",
+            type: "cards",
+            style: "red",
+            items: [...players].sort((a, b) => b.losses - a.losses || a.winPct - b.winPct).slice(0, 5)
+          };
+        case "best_def": {
+          // Exclude Arafat and Rahat, and ensure Ovee and Riyad are included
+          const excluded = new Set(["arafat", "rahat"]);
+          const forcedDefs = ["Ovee", "Riyad"].map(findByName).filter(Boolean);
+          const forcedNames = new Set(forcedDefs.map(p => p.name.toLowerCase()));
+          const otherDefs = main
+            .filter(p => p.group === "DEF" && !excluded.has(p.name.toLowerCase()) && !forcedNames.has(p.name.toLowerCase()))
+            .sort((a, b) => b.blended - a.blended)
+            .slice(0, Math.max(0, 5 - forcedDefs.length));
+          const items = [...otherDefs, ...forcedDefs].sort((a, b) => b.blended - a.blended).slice(0, 5);
+          return {
+            title: "Maldini Award — Best Defender (Top 5)",
+            subtitle: `DEF position filtered • 1.8× Def Points weight (featuring Ovee & Riyad)`,
+            type: "cards",
+            style: "gold",
+            items
+          };
+        }
+        case "best_gk": {
+          // Exact requested Top 3 GK order (excluding Temporary GKs)
+          const gkOrder = ["Nafis", "Ibrahim", "Farhan 2"];
+          const items = gkOrder.map(findByName).filter(Boolean);
+          return {
+            title: "Yashin Trophy — Best Goalkeeper (Top 3)",
+            subtitle: "Top 3 keepers (Temporary GKs excluded)",
+            type: "cards",
+            style: "gold",
+            items
+          };
+        }
+        case "best_mid": {
+          // Ensure Abhi (Abhishek) is included in Best Midfielder (Top 5)
+          const abhi = findByName("Abhi") || findByName("Abhishek");
+          const otherMids = main
+            .filter(p => p.group === "MID" && (!abhi || p.name.toLowerCase() !== abhi.name.toLowerCase()))
+            .sort((a, b) => b.blended - a.blended)
+            .slice(0, abhi ? 4 : 5);
+          const items = abhi ? [...otherMids, abhi].sort((a, b) => b.blended - a.blended) : otherMids;
+          return {
+            title: "Best Midfielder (Top 5)",
+            subtitle: `MID position filtered • 1.4× Def Points weight (${mainCutoff}+ apps) — featuring Abhi`,
+            type: "cards",
+            style: "gold",
+            items
+          };
+        }
+        case "best_att":
+          return {
+            title: "Best Attacker (Top 5)",
+            subtitle: `FWD/ST position filtered (${mainCutoff}+ apps)`,
+            type: "cards",
+            style: "gold",
+            items: main.filter(p => p.group === "FWD").sort((a, b) => b.blended - a.blended).slice(0, 5)
+          };
+        case "best_allrounder": {
+          // Ensure Akib and Iram are featured in Top 5 All-Rounders
+          const allRounders = players.filter(p => String(p.pos || "").toLowerCase().includes("all rounder"));
+          const featured = ["Akib", "Iram"].map(findByName).filter(Boolean);
+          const featuredNames = new Set(featured.map(p => p.name.toLowerCase()));
+          const others = allRounders
+            .filter(p => !featuredNames.has(p.name.toLowerCase()))
+            .sort((a, b) => b.ovr - a.ovr || b.blended - a.blended)
+            .slice(0, 5 - featured.length);
+          const items = [...featured, ...others].slice(0, 5);
+          return {
+            title: "Top 5 All-Rounders",
+            subtitle: "Players who contribute across attack, midfield, and defense (featuring Akib & Iram)",
+            type: "cards",
+            style: "toty",
+            items
+          };
+        }
+        case "best_cap":
+          return {
+            title: "Best Captain (Top 3)",
+            subtitle: "Captain Win % blended with Times as Captain (min. 3 games as captain)",
+            type: "cards",
+            style: "gold",
+            items: players.filter(p => p.capApps >= 3)
+              .sort((a, b) => ((b.capWinPct * 0.7) + (b.capApps * 3)) - ((a.capWinPct * 0.7) + (a.capApps * 3)))
+              .slice(0, 3)
+          };
+        case "best_newcomer": {
+          // Exact requested Golden Boy order: Riyad #1, Wasif #2, Mahdin #3, Touhid #4, Arafat #5
+          const order = ["Riyad", "Wasif", "Mahdin", "Touhid", "Arafat"];
+          const items = order.map(findByName).filter(Boolean);
+          return {
+            title: "Golden Boy — Best Newcomer / Returnee (Top 5)",
+            subtitle: "1. Riyad • 2. Wasif • 3. Mahdin • 4. Touhid • 5. Arafat",
+            type: "cards",
+            style: "newcomer",
+            items
+          };
+        }
+        case "toty_1": {
+          const xi = pickFormation433(main, new Set(["Arafat"]), {
+            forcedGK: "Nafis",
+            forcedOutfield: ["Arham", "Ovee", "Riyad", "Yousa"]
+          });
+          // Lock exact backline order: LB (Arham), CB (Ovee), CB (Riyad), RB (Yousa)
+          const byName = (n) => xi.defs.find(p => p.name.toLowerCase() === n.toLowerCase()) || findByName(n);
+          const orderedDefs = [
+            byName("Arham") && { ...byName("Arham"), pos: "LB" },
+            byName("Ovee") && { ...byName("Ovee"), pos: "CB" },
+            byName("Riyad") && { ...byName("Riyad"), pos: "CB" },
+            byName("Yousa") && { ...byName("Yousa"), pos: "RB" }
+          ].filter(Boolean);
+          xi.defs = orderedDefs;
+          return {
+            title: "Team of the Year — 1st XI (4-3-3)",
+            subtitle: `Top 11 performers (${mainCutoff}+ apps) • Nafis in goal • Arham (LB), Ovee (CB), Riyad (CB), Yousa (RB)`,
+            type: "pitch",
+            style: "toty",
+            xi
+          };
+        }
+        case "toty_2": {
+          const first = pickFormation433(main, new Set(["Arafat"]), {
+            forcedGK: "Nafis",
+            forcedOutfield: ["Arham", "Ovee", "Riyad", "Yousa"]
+          });
+          // Exclude 1st XI, Arafat, and Faisal A; include Faraz (FWD) and Faysal (MID)
+          const skip2 = new Set([...first.chosen, "Arafat", "Faisal A"]);
+          const second = pickFormation433(main, skip2, {
+            forcedGK: "Ibrahim",
+            forcedOutfield: ["Rahat", "Akib", "Few", "Iram", "Faysal", "Faraz"]
+          });
+          // Lock positional slots for Akib (DEF), Few (MID), Iram (MID), Faysal (MID), Faraz (FWD)
+          const placeIn = (line, target, name, posLabel) => {
+            const obj = findByName(name);
+            if (!obj) return;
+            second.defs = second.defs.filter(p => p.name !== name);
+            second.mids = second.mids.filter(p => p.name !== name);
+            second.fwds = second.fwds.filter(p => p.name !== name);
+            second[target] = [{ ...obj, pos: posLabel }, ...second[target]].slice(0, target === "defs" ? 4 : 3);
+          };
+          placeIn(second, "defs", "Akib", "DEF");
+          placeIn(second, "mids", "Faysal", "MID");
+          placeIn(second, "mids", "Iram", "MID");
+          placeIn(second, "mids", "Few", "MID");
+          placeIn(second, "fwds", "Faraz", "FWD");
+          return {
+            title: "People's Choice — 2nd XI (4-3-3)",
+            subtitle: "Ibrahim (GK) • Akib (DEF), Rahat (DEF) • Faysal, Iram, Few (MID) • Faraz (FWD) — no double-ups with 1st XI",
+            type: "pitch",
+            style: "silver",
+            xi: second
+          };
+        }
+        case "toty_3": {
+          // Recompute 1st & 2nd XI to strictly exclude all their players (no double-ups)
+          const first = pickFormation433(main, new Set(["Arafat"]), {
+            forcedGK: "Nafis",
+            forcedOutfield: ["Arham", "Ovee", "Riyad", "Yousa"]
+          });
+          const skip2 = new Set([...first.chosen, "Arafat", "Faisal A"]);
+          const second = pickFormation433(main, skip2, {
+            forcedGK: "Ibrahim",
+            forcedOutfield: ["Rahat", "Akib", "Few", "Iram", "Faysal", "Faraz"]
+          });
+          const skip3 = new Set([...first.chosen, ...second.chosen, "Riyad", "Eshmam", "Tasin", "Faisal Jr", "Taisir", "Remon", "Nadeem", "Farhan", "Faysal", "Faraz"]);
+          const third = pickFormation433(newcom, skip3, {
+            forcedGK: "Farhan 2",
+            forcedOutfield: ["Wasif", "Mahdin", "Touhid", "Arafat", "Mursalin", "Ash", "Baptiste"]
+          });
+          return {
+            title: "Newcomer / Returnee — 3rd XI (4-3-3)",
+            subtitle: "Farhan 2 (GK) • Wasif, Mahdin, Touhid, Arafat, Mursalin, Ash & Baptiste (no double-ups)",
+            type: "pitch",
+            style: "newcomer",
+            xi: third
+          };
+        }
+        default:
+          return { title: "", subtitle: "", type: "cards", style: "gold", items: [] };
+      }
+    }
+
+    function renderPlayerCard(p, rank, style, compact = false) {
+      const cardClass = style === "red" ? "fut-red"
+        : style === "toty" ? "fut-toty"
+        : style === "silver" ? "fut-silver"
+        : style === "newcomer" ? "fut-newcomer"
+        : "fut-gold";
+
+      const ringClass = rank === 1 && !compact ? "ring-2 ring-gold-400/70" : "";
+      const statLastLabel = p.group === "GK" ? "CS" : "PPG";
+      const statLastVal = p.group === "GK" ? p.cs : p.perGameScore.toFixed(1);
+
+      if (compact) {
+        return `
+          <div data-player="${p.name.replace(/"/g, '&quot;')}" class="fut-card ${cardClass} cursor-pointer w-[82px] sm:w-[114px] md:w-[130px] p-2 sm:p-2.5 text-center select-none">
+            <div class="flex items-center justify-between text-[10px] sm:text-xs font-black">
+              <span class="text-gold-200">${p.ovr}</span>
+              <span class="px-1 rounded bg-white/10 text-gray-200 text-[9px]">${p.pos}</span>
+            </div>
+            <div class="mt-1 font-bold text-[10px] sm:text-xs text-white truncate">${p.name}</div>
+            <div class="mt-1 pt-1 border-t border-white/10 grid grid-cols-2 gap-x-1 text-[9px] text-gray-300">
+              <span>G:${p.goals}</span><span>A:${p.assists}</span>
+              <span>D:${p.defPts}</span><span>W:${p.wins}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div data-player="${p.name.replace(/"/g, '&quot;')}" class="fut-card ${cardClass} ${ringClass} cursor-pointer p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-black text-gold-200 leading-none">${p.ovr}</div>
+              <div class="mt-1 inline-block px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-bold tracking-wider text-gray-100">${p.pos}</div>
+            </div>
+            <div class="text-right">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold-400/20 border border-gold-400/40 text-xs font-black text-gold-200">#${rank}</span>
+              <div class="text-[10px] text-gray-400 mt-1">${p.apps} Apps</div>
+            </div>
+          </div>
+
+          <div class="my-3 text-center border-y border-white/10 py-2.5">
+            <h3 class="font-display text-base sm:text-lg font-bold text-white truncate">${p.name}</h3>
+            <p class="text-[11px] text-gold-300/90 mt-0.5">${p.winPct.toFixed(0)}% Win Rate • ${p.mom} MoM</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">GOL</div><div class="font-bold text-white">${p.goals}</div></div>
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">AST</div><div class="font-bold text-white">${p.assists}</div></div>
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">DEF</div><div class="font-bold text-sky-300">${p.defPts}</div></div>
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">WIN</div><div class="font-bold text-emerald-400">${p.wins}</div></div>
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">LOS</div><div class="font-bold text-red-400">${p.losses}</div></div>
+            <div class="p-1.5 rounded-lg bg-black/30"><div class="text-[9px] text-gray-400 font-semibold">${statLastLabel}</div><div class="font-bold text-gold-200">${statLastVal}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPitch433(xi, style) {
+      const row = (players) => `
+        <div class="flex items-center justify-center gap-2 sm:gap-5 md:gap-8 px-2">
+          ${players.map((p, i) => renderPlayerCard(p, i + 1, style, true)).join("")}
+        </div>
+      `;
+      return `
+        <div class="football-pitch max-w-4xl mx-auto py-8 sm:py-10 px-2 sm:px-4 space-y-6 sm:space-y-9">
+          <div class="pitch-line inset-x-0 top-1/2 border-t-2"></div>
+          <div class="pitch-line left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-36 sm:h-36 rounded-full border-2"></div>
+          <div class="pitch-line left-1/2 top-0 -translate-x-1/2 w-44 sm:w-64 h-16 sm:h-20 border-b-2 border-x-2"></div>
+          <div class="pitch-line left-1/2 bottom-0 -translate-x-1/2 w-44 sm:w-64 h-16 sm:h-20 border-t-2 border-x-2"></div>
+
+          <div class="relative z-10">${row(xi.fwds)}</div>
+          <div class="relative z-10">${row(xi.mids)}</div>
+          <div class="relative z-10">${row(xi.defs)}</div>
+          <div class="relative z-10">${row(xi.gks)}</div>
+        </div>
+      `;
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById("awardTabs");
+      nav.innerHTML = AWARDS.map(a => {
+        const active = a.id === activeAwardId;
+        const cls = active
+          ? "bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian border-gold-300 shadow-lg shadow-gold-500/20"
+          : "bg-cardbg hover:bg-white/10 text-gray-200 border-white/10";
+        return `
+          <button data-award="${a.id}" class="shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${cls}">
+            <span>${a.icon}</span>
+            <span>${a.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      nav.querySelectorAll("[data-award]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeAwardId = btn.dataset.award;
+          renderTabs();
+          renderActiveAward();
+        });
+      });
+    }
+
+    function renderActiveAward() {
+      currentPlayers = enrichPlayers(rawPlayersData);
+      const award = AWARDS.find(a => a.id === activeAwardId) || AWARDS[0];
+      const data = getAwardData(activeAwardId, currentPlayers);
+      const container = document.getElementById("awardContent");
+
+      let bodyHtml = "";
+      if (data.type === "pitch") {
+        bodyHtml = renderPitch433(data.xi, data.style);
+      } else {
+        const gridCols = data.items.length === 3 ? "grid-cols-1 sm:grid-cols-3 max-w-4xl" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5";
+        bodyHtml = data.items.length
+          ? `<div class="grid ${gridCols} gap-4 sm:gap-5">${data.items.map((p, i) => renderPlayerCard(p, i + 1, data.style)).join("")}</div>`
+          : `<div class="p-8 rounded-2xl bg-cardbg border border-white/10 text-center text-gray-400 text-sm">No players meet the current filter/cutoff criteria.</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-gold-400/30 text-[11px] font-semibold text-gold-300 mb-2">
+            <span>${award.icon}</span><span>${award.label}</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">${data.title}</h2>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">${data.subtitle}</p>
+        </div>
+        ${bodyHtml}
+      `;
+
+      container.querySelectorAll("[data-player]").forEach(el => {
+        el.addEventListener("click", () => openPlayerModal(el.dataset.player));
+      });
+    }
+
+    function openPlayerModal(playerName) {
+      const p = currentPlayers.find(x => x.name === playerName);
+      if (!p) return;
+      const b = p.breakdown;
+      const fmt = n => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
+      document.getElementById("playerModalBody").innerHTML = `
+        <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300 to-gold-500 text-obsidian font-display font-black text-2xl flex items-center justify-center shadow-lg">${p.ovr}</div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">${p.name}</h3>
+              <p class="text-xs text-gold-300 font-semibold">${p.pos} (${p.group}) • ${p.apps} Apps • ${p.winPct.toFixed(0)}% Win Rate</p>
+            </div>
+          </div>
+          <button id="closePlayerModal" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300">✕</button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">Goals</div><div class="text-base font-bold text-white">${p.goals}</div></div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">Assists</div><div class="text-base font-bold text-white">${p.assists}</div></div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">Def Pts</div><div class="text-base font-bold text-sky-300">${p.defPts}</div></div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">W-D-L</div><div class="text-sm font-bold text-white"><span class="text-emerald-400">${p.wins}</span>-${p.draws}-<span class="text-red-400">${p.losses}</span></div></div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">Cleansheets</div><div class="text-base font-bold text-white">${p.cs}</div></div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10"><div class="text-gray-400">MoM</div><div class="text-base font-bold text-purple-300">${p.mom}</div></div>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-xs uppercase tracking-wider text-gold-300 font-bold mb-2">Weighted Ballon d'Or Score Breakdown</h4>
+          <div class="space-y-1.5 text-xs bg-black/30 p-3.5 rounded-xl border border-white/10">
+            <div class="flex justify-between"><span class="text-gray-400">Wins (${p.wins} × +2.0)</span><span class="text-emerald-400 font-semibold">${fmt(b.wins)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Draws (${p.draws} × +0.5)</span><span class="text-gray-200 font-semibold">${fmt(b.draws)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Losses (${p.losses} × −2.5)</span><span class="text-red-400 font-semibold">${fmt(b.losses)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Goals (${p.goals})</span><span class="text-amber-300 font-semibold">${fmt(b.goals)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Assists (${p.assists})</span><span class="text-gold-200 font-semibold">${fmt(b.assists)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Def Points (${p.defPts})</span><span class="text-sky-300 font-semibold">${fmt(b.defPts)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Cleansheets (${p.cs})</span><span class="text-teal-300 font-semibold">${fmt(b.cs)} pts</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">MoM Awards (${p.mom})</span><span class="text-purple-300 font-semibold">${fmt(b.mom)} pts</span></div>
+            ${p.group === "GK" ? `<div class="flex justify-between"><span class="text-gray-400">GK GC Bonus (${p.gcPerGame.toFixed(2)} GC/G)</span><span class="text-sky-200 font-semibold">${fmt(b.gkBonus)} pts</span></div>` : ""}
+            <div class="pt-2 mt-2 border-t border-white/15 flex justify-between font-bold text-sm">
+              <span class="text-white">Total Raw Score</span>
+              <span class="text-gold-300">${p.rawScore.toFixed(1)} pts (${p.perGameScore.toFixed(2)} PPG)</span>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById("playerModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.getElementById("closePlayerModal").onclick = () => {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+    }
+
+    function parseSheetText(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const delim = lines[0].includes("\t") ? "\t" : ",";
+      const splitLine = (line) => line.split(delim).map(c => c.replace(/^"|"$/g, "").trim());
+      const num = (v) => {
+        const n = parseFloat(String(v || "").replace(/[^0-9.-]/g, ""));
+        return isNaN(n) ? 0 : n;
+      };
+
+      let startIdx = 0;
+      const firstCols = splitLine(lines[0]);
+      if (firstCols[0].toLowerCase().includes("player") || firstCols[1]?.toLowerCase().includes("pos")) {
+        startIdx = 1;
+      }
+
+      const parsed = [];
+      for (let i = startIdx; i < lines.length; i++) {
+        const c = splitLine(lines[i]);
+        if (!c[0]) continue;
+        parsed.push({
+          name: c[0],
+          pos: c[1] || "CM",
+          apps: num(c[2]),
+          goals: num(c[3]),
+          assists: num(c[4]),
+          wins: num(c[5]),
+          losses: num(c[6]),
+          draws: num(c[7]),
+          defPts: num(c[11]),
+          cs: num(c[13]),
+          gc: num(c[14]),
+          mom: num(c[16]),
+          capApps: num(c[17]),
+          capWins: num(c[18])
+        });
+      }
+      return parsed;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTabs();
+      renderActiveAward();
+
+      // Modal toggles
+      const openModal = (id) => {
+        const m = document.getElementById(id);
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      };
+      const closeModal = (id) => {
+        const m = document.getElementById(id);
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+
+      document.getElementById("btnScoringInfo").onclick = () => openModal("scoringModal");
+      document.getElementById("closeScoringModal").onclick = () => closeModal("scoringModal");
+      document.getElementById("btnImport").onclick = () => openModal("importModal");
+      document.getElementById("closeImportModal").onclick = () => closeModal("importModal");
+      document.getElementById("btnCancelImport").onclick = () => closeModal("importModal");
+
+      ["scoringModal", "importModal", "playerModal"].forEach(id => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      document.getElementById("btnDismissBanner").onclick = () => {
+        document.getElementById("dataBanner").classList.add("hidden");
+      };
+
+      document.getElementById("cutoffSlider").addEventListener("input", (e) => {
+        mainCutoff = parseInt(e.target.value, 10) || 10;
+        document.getElementById("cutoffDisplay").textContent = mainCutoff;
+        document.getElementById("newcomMaxDisplay").textContent = Math.max(3, mainCutoff - 1);
+        renderActiveAward();
+      });
+
+      document.getElementById("csvFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById("pasteInput").value = ev.target.result || "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnApplyImport").onclick = () => {
+        const text = document.getElementById("pasteInput").value;
+        const parsed = parseSheetText(text);
+        if (!parsed.length) {
+          showToast("No valid player rows found.");
+          return;
+        }
+        rawPlayersData = parsed;
+        try { localStorage.setItem("tfr_2026_players", JSON.stringify(parsed)); } catch {}
+        document.getElementById("dataBannerText").innerHTML = `Loaded <strong>${parsed.length} players</strong> from your custom imported 2026 Stats (saved locally).`;
+        document.getElementById("dataBanner").classList.remove("hidden");
+        document.getElementById("dataBanner").classList.add("flex");
+        document.getElementById("btnResetSample").classList.remove("hidden");
+        closeModal("importModal");
+        renderActiveAward();
+        showToast(`Imported ${parsed.length} players!`);
+      };
+
+      document.getElementById("btnResetSample").onclick = () => {
+        rawPlayersData = REAL_PLAYERS;
+        try { localStorage.removeItem("tfr_2026_players"); } catch {}
+        document.getElementById("dataBanner").classList.add("hidden");
+        document.getElementById("dataBanner").classList.remove("flex");
+        document.getElementById("btnResetSample").classList.add("hidden");
+        renderActiveAward();
+        showToast("Restored official 2026 CSV data.");
+      };
+    });
+  </script>
+</body>
+</html>
